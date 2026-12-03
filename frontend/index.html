@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SignalFlow // Adaptive Traffic Controller</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">🚦</div>
+            <div>
+                <h1 class="brand-title">SignalFlow</h1>
+                <p class="brand-subtitle">Adaptive Traffic Density &amp; Signal Controller</p>
+            </div>
+        </div>
+        <div class="badge-live">
+            <span class="pulse-dot"></span>
+            <span>DENSITY SCHEDULER</span>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="bento-grid">
+            <!-- Left Card: Vehicle Density Controls -->
+            <section class="card dashboard">
+                <div class="card-header">
+                    <h2>Intersection Density Input</h2>
+                    <p>Configure vehicle counts (0–1000) per approach road.</p>
+                </div>
+
+                <div class="inputs">
+                    <div class="input-card">
+                        <div class="input-top">
+                            <label for="North">North Road</label>
+                            <span class="dir-tag">N</span>
+                        </div>
+                        <input type="number" id="North" value="15" min="0" max="1000">
+                    </div>
+
+                    <div class="input-card">
+                        <div class="input-top">
+                            <label for="South">South Road</label>
+                            <span class="dir-tag">S</span>
+                        </div>
+                        <input type="number" id="South" value="5" min="0" max="1000">
+                    </div>
+
+                    <div class="input-card">
+                        <div class="input-top">
+                            <label for="East">East Road</label>
+                            <span class="dir-tag">E</span>
+                        </div>
+                        <input type="number" id="East" value="30" min="0" max="1000">
+                    </div>
+
+                    <div class="input-card">
+                        <div class="input-top">
+                            <label for="West">West Road</label>
+                            <span class="dir-tag">W</span>
+                        </div>
+                        <input type="number" id="West" value="10" min="0" max="1000">
+                    </div>
+                </div>
+
+                <button id="analyzeBtn" class="btn-analyze" onclick="analyzeTraffic()">
+                    Analyze &amp; Start Simulation
+                </button>
+            </section>
+
+            <!-- Right Card: Live Intersection & Countdown -->
+            <section class="card signal-section">
+                <div class="card-header">
+                    <h2>Live Signal Simulation</h2>
+                    <p>Real-time green/yellow phase progression and countdown.</p>
+                </div>
+
+                <div class="intersection">
+                    <div class="road north">
+                        <span class="road-label">NORTH</span>
+                        <div class="signal" id="signal-North">
+                            <i class="red active"></i>
+                            <i class="yellow"></i>
+                            <i class="green"></i>
+                        </div>
+                    </div>
+
+                    <div class="road east">
+                        <span class="road-label">EAST</span>
+                        <div class="signal" id="signal-East">
+                            <i class="red active"></i>
+                            <i class="yellow"></i>
+                            <i class="green"></i>
+                        </div>
+                    </div>
+
+                    <div class="road west">
+                        <span class="road-label">WEST</span>
+                        <div class="signal" id="signal-West">
+                            <i class="red active"></i>
+                            <i class="yellow"></i>
+                            <i class="green"></i>
+                        </div>
+                    </div>
+
+                    <div class="road south">
+                        <span class="road-label">SOUTH</span>
+                        <div class="signal" id="signal-South">
+                            <i class="red active"></i>
+                            <i class="yellow"></i>
+                            <i class="green"></i>
+                        </div>
+                    </div>
+
+                    <div class="center" aria-hidden="true">+</div>
+                </div>
+
+                <div class="status">
+                    <h3 id="currentRoad">Waiting for analysis...</h3>
+                    <p id="timer">--</p>
+                    <p id="phase">Signal Status: Waiting</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- Bottom Section: Priority & Optimization Breakdown -->
+        <section class="card results">
+            <div class="card-header">
+                <h2>Optimization Schedule &amp; Priority Ranking</h2>
+                <p>Roads ordered by vehicle density with computed signal durations.</p>
+            </div>
+
+            <div id="priority" class="priority-empty">
+                Run traffic analysis to view the highest-priority approach road.
+            </div>
+
+            <div id="results" class="results-grid"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>SignalFlow &bull; Adaptive Traffic Signal Simulation Prototype</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
